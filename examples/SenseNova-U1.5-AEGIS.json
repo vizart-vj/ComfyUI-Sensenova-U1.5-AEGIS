@@ -1,0 +1,469 @@
+{
+  "id": "71ab9b96-73af-4699-b169-e9b90c2c789d",
+  "revision": 0,
+  "last_node_id": 8,
+  "last_link_id": 8,
+  "nodes": [
+    {
+      "id": 4,
+      "type": "SaveImage",
+      "pos": [
+        1250,
+        360
+      ],
+      "size": [
+        480,
+        620
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "SenseNova/SenseNova"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "SenseNova/SenseNova"
+      }
+    },
+    {
+      "id": 7,
+      "type": "Ratio to Size",
+      "pos": [
+        540,
+        1030
+      ],
+      "size": [
+        280,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "ui",
+          "type": "UI",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui_steudio",
+        "Node name for S&R": "Ratio to Size"
+      },
+      "widgets_values": [
+        "1:1 ◻",
+        2,
+        0.3
+      ],
+      "widgets_values_named": {
+        "ratio": "1:1 ◻",
+        "Megapixel": 2,
+        "Precision": 0.3
+      }
+    },
+    {
+      "id": 8,
+      "type": "Display UI",
+      "pos": [
+        840,
+        1030
+      ],
+      "size": [
+        210,
+        140
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "ui",
+          "type": "*",
+          "link": 5
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfyui_steudio",
+        "Node name for S&R": "Display UI"
+      }
+    },
+    {
+      "id": 6,
+      "type": "LoadImage",
+      "pos": [
+        -80,
+        370
+      ],
+      "size": [
+        350,
+        420
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            7
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 5,
+      "type": "LoadImage",
+      "pos": [
+        -80,
+        840
+      ],
+      "size": [
+        340,
+        380
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 2,
+      "type": "SenseNovaU15LoRALoader",
+      "pos": [
+        540,
+        190
+      ],
+      "size": [
+        400,
+        90
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "SENSENOVA_U15_AEGIS_MODEL",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "SENSENOVA_U15_AEGIS_MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SenseNovaU15LoRALoader"
+      },
+      "widgets_values": [
+        "SenseNova-U1.5-8B-MoT-LoRA-8step-ComfyUI.safetensors",
+        0.95
+      ],
+      "widgets_values_named": {
+        "lora_name": "SenseNova-U1.5-8B-MoT-LoRA-8step-ComfyUI.safetensors",
+        "strength": 0.95
+      }
+    },
+    {
+      "id": 3,
+      "type": "SenseNovaU15AegisLoader",
+      "pos": [
+        -80,
+        130
+      ],
+      "size": [
+        350,
+        180
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "SENSENOVA_U15_AEGIS_MODEL",
+          "links": [
+            4
+          ]
+        },
+        {
+          "name": "info",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SenseNovaU15AegisLoader"
+      },
+      "widgets_values": [
+        "SenseNova-U1.5-8B-MoT-pruned-int8_convrot.safetensors",
+        "bfloat16",
+        "auto",
+        "aegis",
+        "cuda"
+      ],
+      "widgets_values_named": {
+        "checkpoint": "SenseNova-U1.5-8B-MoT-pruned-int8_convrot.safetensors",
+        "dtype": "bfloat16",
+        "attention": "auto",
+        "vram_mode": "aegis",
+        "device": "cuda"
+      }
+    },
+    {
+      "id": 1,
+      "type": "SenseNovaU15ImageEdit",
+      "pos": [
+        530,
+        350
+      ],
+      "size": [
+        410,
+        630
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "SENSENOVA_U15_AEGIS_MODEL",
+          "link": 1
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 7
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 2
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 3
+        },
+        {
+          "label": "image_0",
+          "name": "images.image_0",
+          "type": "IMAGE",
+          "link": 6
+        },
+        {
+          "label": "image_1",
+          "name": "images.image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SenseNovaU15ImageEdit",
+        "cnr_id": "comfyui-sensenova"
+      },
+      "widgets_values": [
+        "Change the jacket to cobalt blue. Preserve the face, pose, background, lighting, and framing.",
+        0,
+        "randomize",
+        12,
+        2048,
+        2048,
+        1,
+        1,
+        "none",
+        3
+      ],
+      "widgets_values_named": {
+        "prompt": "Change the jacket to cobalt blue. Preserve the face, pose, background, lighting, and framing.",
+        "seed": 0,
+        "control_after_generate": "randomize",
+        "steps": 12,
+        "width": 2048,
+        "height": 2048,
+        "cfg": 1,
+        "image_cfg": 1,
+        "cfg_norm": "none",
+        "timestep_shift": 3
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      1,
+      0,
+      "SENSENOVA_U15_AEGIS_MODEL"
+    ],
+    [
+      2,
+      7,
+      0,
+      1,
+      2,
+      "INT"
+    ],
+    [
+      3,
+      7,
+      1,
+      1,
+      3,
+      "INT"
+    ],
+    [
+      4,
+      3,
+      0,
+      2,
+      0,
+      "SENSENOVA_U15_AEGIS_MODEL"
+    ],
+    [
+      5,
+      7,
+      2,
+      8,
+      0,
+      "UI"
+    ],
+    [
+      6,
+      5,
+      0,
+      1,
+      4,
+      "IMAGE"
+    ],
+    [
+      7,
+      6,
+      0,
+      1,
+      1,
+      "IMAGE"
+    ],
+    [
+      8,
+      1,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "frontendVersion": "1.49.6",
+    "VHS_latentpreview": true,
+    "VHS_latentpreviewrate": 0
+  },
+  "version": 0.4
+}

@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.env
+*.log
+
+# Generated/cache content
+_vendor/
+_helpers/
+SenseNova-U1.5-8B-MoT/
+.aegis_bootstrap*.ok
+
+# Local artifacts
+output/
+temp/
+*.tmp

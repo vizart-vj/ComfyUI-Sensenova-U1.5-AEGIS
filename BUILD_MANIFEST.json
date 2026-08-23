@@ -1,0 +1,32 @@
+{
+  "build": "1.5.1",
+  "target": "SenseNova U1.5 final / pruned INT8 ConvRot",
+  "model_loading": "local diffusion_models single-file only",
+  "network_model_weights": false,
+  "config_tokenizer_bootstrap": true,
+  "official_runtime": "OpenSenseNova/SenseNova-U1@comfyui-v0.2.0",
+  "core_packages_modified_by_installer": [],
+  "fixes": [
+    "LoRA namespace normalization",
+    "safe flash-attn to SDPA fallback",
+    "portable-safe absolute-path runtime_compat self-test import",
+    "terminal tqdm progress bar",
+    "more aggressive 16GiB residency profile",
+    "zero-touch startup dependency/runtime bootstrap",
+    "persistent runtime cache across node updates",
+    "real denoise-step terminal progress",
+    "ComfyUI v3 dynamic Image Edit sockets: accept images.image_N kwargs and preserve order"
+  ],
+  "aegis_profile": {
+    "prefetch": 4,
+    "vram_fraction": 0.94,
+    "headroom_gib": 2.0,
+    "activation_reserve_gib": 3.0
+  },
+  "console_progress": "tqdm via unpatchify per denoise step",
+  "installation": "zero-touch import bootstrap; BAT optional only",
+  "persistent_runtime_cache": "ComfyUI/models/sensenova_runtime/comfyui-v0.2.0",
+  "progress": "real denoise predictor, distinct-timestep dedupe",
+  "distribution": "GitHub-ready full repository package",
+  "root_folder": "ComfyUI-SenseNova-U1.5-AEGIS"
+}
