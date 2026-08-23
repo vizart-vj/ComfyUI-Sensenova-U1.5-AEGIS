@@ -27,6 +27,14 @@ examples/SenseNova-U1.5-AEGIS.json
 
 Load your own reference images after importing the workflow. Model and LoRA filenames are placeholders matching the recommended files from the Models section.
 
+## Hardware requirements
+
+### Recommended
+
+```text
+VRAM: 16 GB+
+System RAM: 64 GB recommended
+```
 
 ## Models
 
