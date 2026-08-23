@@ -17,6 +17,15 @@ Features:
 
 > This project targets the final **SenseNova-U1.5-8B-MoT**, not the older Preview checkpoint.
 
+## Hardware requirements
+
+### Recommended
+
+```text
+VRAM: 16 GB+
+System RAM: 64 GB recommended
+```
+
 ## Example workflow
 
 A cleaned example workflow is included in:
@@ -26,15 +35,6 @@ examples/SenseNova-U1.5-AEGIS.json
 ```
 
 Load your own reference images after importing the workflow. Model and LoRA filenames are placeholders matching the recommended files from the Models section.
-
-## Hardware requirements
-
-### Recommended
-
-```text
-VRAM: 16 GB+
-System RAM: 64 GB recommended
-```
 
 ## Models
 
