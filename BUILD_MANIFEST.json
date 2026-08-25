@@ -1,5 +1,5 @@
 {
-  "build": "1.5.1",
+  "build": "1.5.10",
   "target": "SenseNova U1.5 final / pruned INT8 ConvRot",
   "model_loading": "local diffusion_models single-file only",
   "network_model_weights": false,
@@ -15,7 +15,8 @@
     "zero-touch startup dependency/runtime bootstrap",
     "persistent runtime cache across node updates",
     "real denoise-step terminal progress",
-    "ComfyUI v3 dynamic Image Edit sockets: accept images.image_N kwargs and preserve order"
+    "ComfyUI v3 dynamic Image Edit sockets: accept images.image_N kwargs and preserve order",
+    "Unload hook: deduplicate active RuntimeCore objects by identity instead of hashing dataclass instances"
   ],
   "aegis_profile": {
     "prefetch": 4,
@@ -26,7 +27,42 @@
   "console_progress": "tqdm via unpatchify per denoise step",
   "installation": "zero-touch import bootstrap; BAT optional only",
   "persistent_runtime_cache": "ComfyUI/models/sensenova_runtime/comfyui-v0.2.0",
-  "progress": "real denoise predictor, distinct-timestep dedupe",
+  "progress": {
+    "source": "fm_modules.timestep_embedder forward_pre_hook",
+    "dedupe": "actual timestep value",
+    "cfg_safe": true,
+    "lora_safe": true
+  },
   "distribution": "GitHub-ready full repository package",
-  "root_folder": "ComfyUI-SenseNova-U1.5-AEGIS"
+  "root_folder": "ComfyUI-SenseNova-U1.5-AEGIS",
+  "lifecycle": {
+    "implementation": "literal shallow-copy shared-core model",
+    "core_contains": [
+      "model",
+      "tokenizer"
+    ],
+    "runtime_model_tokenizer": "delegating properties",
+    "lora_clone": "copy.copy(runtime)",
+    "clone_shares_core": true,
+    "clone_shares_patcher": true,
+    "registration_key": "patcher identity",
+    "patcher_core_ref": "strong",
+    "lazy_reload": "load_runtime(register=False) then transfer into existing core",
+    "global_core_registry": false,
+    "leases": false,
+    "middleware": false,
+    "monkey_patch": false
+  },
+  "checkpoint_loading": {
+    "mode": "streaming safe_open tensor-by-tensor",
+    "full_state_dict": false,
+    "owned_tensor_storage": true
+  },
+  "release": {
+    "status": "final",
+    "baseline": "1.5",
+    "version": "1.5.10",
+    "changelog_style": "cumulative baseline-to-release",
+    "intermediate_versions_documented": false
+  }
 }

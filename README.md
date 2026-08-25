@@ -17,15 +17,6 @@ Features:
 
 > This project targets the final **SenseNova-U1.5-8B-MoT**, not the older Preview checkpoint.
 
-## Hardware requirements
-
-### Recommended
-
-```text
-VRAM: 16 GB+
-System RAM: 64 GB recommended
-```
-
 ## Example workflow
 
 A cleaned example workflow is included in:
@@ -35,6 +26,7 @@ examples/SenseNova-U1.5-AEGIS.json
 ```
 
 Load your own reference images after importing the workflow. Model and LoRA filenames are placeholders matching the recommended files from the Models section.
+
 
 ## Models
 
@@ -178,6 +170,19 @@ Maximum offload for GPUs with limited VRAM.
 
 Moves the full model to GPU and may OOM on consumer GPUs.
 
+## Console progress
+
+Since previous development builds, progress is measured from the model's actual
+`fm_modules.timestep_embedder`. The bar advances when the denoise timestep
+changes, so repeated CFG/image-CFG forwards do not create fake extra steps.
+
+Example:
+
+```text
+SenseNova U1.5 Edit: 5/8 [00:11<00:06, 2.1s/step, t=0.428571]
+```
+
+
 ## Notes
 
 - The loader uses a **local checkpoint only**.
@@ -202,3 +207,25 @@ https://github.com/OpenSenseNova/SenseNova-U1/blob/main/docs/u1.5_best_practices
 ## License
 
 Please review the licenses of the upstream SenseNova project and the model checkpoints you download.
+
+## Shared-core LoRA lifecycle
+
+SenseNova U1.5 AEGIS uses a shallow-copy shared-core design for LoRA:
+
+```text
+base runtime ─────┐
+                  ├── shared _core -> model / tokenizer
+LoRA copy.copy ───┘
+        │
+        └──────────── same shared patcher
+```
+
+`model` and `tokenizer` live only inside `_core`. `clone_with_lora()` uses
+`copy.copy()`, so LoRA clones share both the same heavyweight core and the same
+ComfyUI patcher.
+
+This fixes RAM retention during unload: when ComfyUI unloads the shared patcher,
+the shared model/tokenizer are released for the base runtime and all LoRA clones
+at once. Lazy reload uses `register=False` and reuses the existing patcher, so no
+orphan model registrations are created.
+

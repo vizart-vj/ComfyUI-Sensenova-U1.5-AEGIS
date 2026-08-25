@@ -17,15 +17,6 @@
 
 > Проект рассчитан на финальную **SenseNova-U1.5-8B-MoT**, а не на старую Preview-версию.
 
-## Требования к железу
-
-### Рекомендуется
-
-```text
-VRAM: от 16 GB
-Оперативная память: 64 GB рекомендуется
-```
-
 ## Пример workflow
 
 Очищенный пример workflow находится здесь:
@@ -152,6 +143,19 @@ cfg_norm:       none
 timestep_shift: 3.0
 ```
 
+## Выгрузка модели и RAM
+
+Начиная с предыдущих dev-сборках базовый runtime и LoRA-ветки используют один общий тяжёлый core.
+
+- LoRA-нода больше не удерживает отдельную сильную ссылку на всю модель.
+- В ComfyUI регистрируется один lifecycle-объект на общий core.
+- **Unload models** освобождает `model` и `tokenizer` сразу для базовой и всех LoRA-веток.
+- При следующем запуске workflow локальный checkpoint автоматически загружается заново.
+
+Это особенно важно для систем с 32–64 GB RAM, где CPU-side offload весов занимает
+десятки гигабайт.
+
+
 ## Режимы VRAM
 
 ### `aegis` — рекомендуется
@@ -199,3 +203,25 @@ https://github.com/OpenSenseNova/ComfyUI-SenseNova-U1
 Best Practices / Cookbook для U1.5:
 
 https://github.com/OpenSenseNova/SenseNova-U1/blob/main/docs/u1.5_best_practices.md
+
+## Нативный lifecycle памяти ComfyUI
+
+Начиная с предыдущих dev-сборках SenseNova больше не хранит модель в собственном глобальном
+registry.
+
+```text
+output cache ComfyUI
+    ├── base runtime ─┐
+    └── LoRA runtime ─┤
+                      └── общий core
+                          ├── model
+                          └── tokenizer
+```
+
+- Base и LoRA используют один core и один ModelPatcher.
+- **Unload models** очищает тяжёлые `model` / `tokenizer`.
+- Лёгкий runtime может остаться в cache и лениво перезагрузить модель при новом RUN.
+- **Free Model & Cache** дополнительно очищает output cache, поэтому исчезают
+  runtime views и последняя ссылка на общий core.
+- Глобального `_ACTIVE_CORES`, middleware `/free` и monkey-patch функций ComfyUI нет.
+
