@@ -20,6 +20,6 @@ Repository = "https://github.com/vizart-vj/ComfyUI-SenseNova-U1.5-AEGIS"
 Issues = "https://github.com/vizart-vj/ComfyUI-SenseNova-U1.5-AEGIS/issues"
 
 [tool.comfy]
-PublisherId = "vizart-vj"
+PublisherId = "noise"
 DisplayName = "SenseNova U1.5 AEGIS"
 Icon = ""
